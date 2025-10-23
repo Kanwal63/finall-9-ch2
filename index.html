@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PATRIOTISM Vocabulary Test</title>
+<style>
+  body { 
+    font-family: "Poppins", sans-serif; 
+    background: linear-gradient(135deg, #001233, #002f6c, #003d99); 
+    color: #fff; 
+    text-align: center; 
+    margin: 0; 
+    padding: 0; 
+  }
+
+  header { 
+    background: linear-gradient(90deg, #001c45, #004aad); 
+    padding: 18px; 
+    font-size: 22px; 
+    font-weight: 700; 
+    color: #ffd700; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4); 
+    letter-spacing: 1px; 
+  }
+
+  header span { color: #ffffff; }
+  header img { width: 22px; height: 22px; vertical-align: middle; margin-right: 6px; }
+
+  h1 { 
+    font-size: 30px; 
+    margin-top: 20px; 
+    font-weight: 700; 
+    color: #00e6e6; 
+    text-shadow: 0 0 10px rgba(0,230,230,0.7); 
+  }
+
+  .vocab-heading-block { 
+    background: linear-gradient(135deg, rgba(255,0,0,0.15), rgba(255,0,0,0.1)); 
+    border: 2px solid red;
+    border-radius: 14px; 
+    display: inline-block; 
+    padding: 14px 35px; 
+    margin-top: 12px; 
+    color: #ffd700; 
+    font-size: 26px; 
+    font-weight: 700; 
+    text-shadow: 0 0 8px rgba(255,215,0,0.5); 
+    box-shadow: 0 0 15px rgba(255,0,0,0.3);
+  }
+
+  #game { 
+    max-width: 520px; 
+    margin: 35px auto; 
+    background: rgba(255,255,255,0.08); 
+    border-radius: 20px; 
+    padding: 30px; 
+    box-shadow: 0 0 35px rgba(0,0,0,0.5); 
+    backdrop-filter: blur(5px); 
+  }
+
+  #word { 
+    font-size: 32px; 
+    font-weight: bold; 
+    color: #ffffff; 
+    margin-bottom: 20px; 
+    text-shadow: 1px 1px 6px rgba(255,255,255,0.6); 
+    letter-spacing: 1px; 
+  }
+
+  .option { 
+    background: rgba(0,0,0,0.5); 
+    border: 2px solid transparent; 
+    border-radius: 14px; 
+    padding: 20px; 
+    margin: 15px 0; 
+    font-size: 22px; 
+    font-weight: 600; 
+    color: #fff; 
+    transition: all 0.3s ease; 
+    cursor: pointer; 
+    letter-spacing: 1px; 
+  }
+
+  .option:hover { 
+    background: linear-gradient(90deg, rgba(255,215,0,0.15), rgba(0,230,230,0.1)); 
+    border-color: #00e6e6; 
+    box-shadow: 0 0 18px rgba(0,230,230,0.4); 
+    transform: scale(1.03); 
+  }
+
+  .correct { 
+    background: linear-gradient(90deg, #059669, #10b981) !important; 
+    border-color: #22c55e; 
+    box-shadow: 0 0 18px rgba(34,197,94,0.7); 
+  }
+
+  .wrong { 
+    background: linear-gradient(90deg, #991b1b, #dc2626) !important; 
+    border-color: #f87171; 
+    box-shadow: 0 0 15px rgba(248,113,113,0.6); 
+  }
+
+  #result { 
+    font-size: 22px; 
+    margin-top: 20px; 
+    color: #ffd700; 
+    text-shadow: 0 0 5px rgba(255,215,0,0.5); 
+  }
+
+  #feedback { 
+    font-size: 22px; 
+    font-weight: bold; 
+    margin-top: 15px; 
+  }
+
+  #restart { 
+    background: linear-gradient(90deg, #007c91, #00b3b3); 
+    color: #fff; 
+    border: none; 
+    padding: 12px 28px; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    font-size: 18px; 
+    display: none; 
+    margin-top: 20px; 
+    transition: 0.3s; 
+    box-shadow: 0 0 10px rgba(0,179,179,0.4); 
+  }
+
+  #restart:hover { 
+    background: linear-gradient(90deg, #0099a8, #00dcdc); 
+    transform: scale(1.05); 
+  }
+
+  #bottom-controls { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 15px; 
+    margin-top: 25px; 
+    flex-wrap: wrap; 
+  }
+
+  .extra-btn, #score, #wrongCount { 
+    background: linear-gradient(135deg, #003d99, #006ad5); 
+    border: none; 
+    color: #fff; 
+    padding: 12px 24px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    font-size: 16px; 
+    transition: 0.3s; 
+    box-shadow: 0 0 10px rgba(0,106,213,0.4); 
+  }
+
+  .extra-btn:hover { 
+    background: linear-gradient(135deg, #005bb5, #0088ff); 
+    transform: scale(1.05); 
+  }
+
+  #set-selection { 
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 25px; 
+    max-width: 650px; 
+    margin: 50px auto; 
+  }
+
+  .set-btn { 
+    background: linear-gradient(135deg, #004aad, #0073e6); 
+    color: white; 
+    padding: 26px; 
+    border-radius: 16px; 
+    cursor: pointer; 
+    font-size: 18px; 
+    width: 45%; 
+    transition: 0.3s; 
+    box-shadow: 0 0 18px rgba(0,0,0,0.3); 
+    letter-spacing: 0.5px; 
+    font-weight: 700; 
+  }
+
+  .set-btn:hover { 
+    background: linear-gradient(135deg, #0073e6, #00aaff); 
+    box-shadow: 0 0 20px rgba(0,170,255,0.5); 
+    transform: scale(1.05); 
+  }
+
+  @media(max-width:600px){ 
+    #game { width: 90%; padding: 18px; } 
+    h1 { font-size: 24px; } 
+    #word { font-size: 26px; } 
+    .option { font-size: 20px; padding: 16px; } 
+    .set-btn { width: 80%; font-size: 16px; } 
+    header img { width: 18px; height: 18px; } 
+    .vocab-heading-block { font-size: 22px; padding: 10px 24px; } 
+  }
+</style>
+</head>
+<body>
+
+<header>
+  Shaheen School & Coaching Center <br>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  <span>03138682068</span>
+</header>
+
+<h1>Unit 2: PATRIOTISM</h1>
+<div class="vocab-heading-block">Vocabulary Test</div>
+
+<div id="set-selection">
+  <div class="set-btn" onclick="startSet(0)">Set 1 (Words 1–10)</div>
+  <div class="set-btn" onclick="startSet(1)">Set 2 (Words 11–20)</div>
+  <div class="set-btn" onclick="startSet(2)">Set 3 (Words 21–30)</div>
+</div>
+
+<div id="game" style="display:none;">
+  <div id="word">Loading...</div>
+  <div id="options"></div>
+  <div id="result"></div>
+  <div id="feedback"></div>
+  <button id="restart">Restart Game</button>
+
+  <div id="bottom-controls">
+    <div id="score">Correct: 0 / 0</div> 
+    <div id="wrongCount">Wrong: 0</div>
+    <button class="extra-btn" onclick="restartGame()">🔄 Reset</button>
+  </div>
+</div>
+
+<script>
+const vocab = [
+  // Set 1 (1–10)
+  {word:"Motherland", meaning:"Hometown (ما در وطن)"},
+  {word:"Devotion", meaning:"Attachment (وفاداری)"},
+  {word:"Willing", meaning:"Eager (رضا مند)"},
+  {word:"Sacrifice", meaning:"Give up (قربانی دینا)"},
+  {word:"Latin", meaning:"Latin (لاطینی)"},
+  {word:"Countryman", meaning:"Lives in the same country (ہم وطن)"},
+  {word:"Commendable", meaning:"Praiseworthy (قابل ستائش)"},
+  {word:"Quality", meaning:"Excellence (خوبی)"},
+  {word:"Sovereignty", meaning:"Dominion (بادشاہت)"},
+  {word:"Integrity", meaning:"Integrity (سالمیت)"},
+
+  // Set 2 (11–20)
+  {word:"Honour", meaning:"Respect (عزت)"},
+  {word:"Supreme values", meaning:"Highest principles (اعلی اقدار)"},
+  {word:"Render", meaning:"Cause to be (فراہم کرنا)"},
+  {word:"Preservation", meaning:"Conservation (تحفظ)"},
+  {word:"Nation builder", meaning:"State planner (معمار قوم)"},
+  {word:"Culture", meaning:"Civilization (ثقافت)"},
+  {word:"Tradition", meaning:"Custom (روایت)"},
+  {word:"Identity", meaning:"Individuality (شناخت، پہچان)"},
+  {word:"Securing", meaning:"Safe (حفاظت)"},
+  {word:"Homeland", meaning:"Mother country (وطن)"},
+
+  // Set 3 (21–30)
+  {word:"Feeling", meaning:"Emotion (محسوس کرنا)"},
+  {word:"Continuously", meaning:"Incessantly (مسلسل)"},
+  {word:"Inspires", meaning:"Motive (حوصلہ افزائی)"},
+  {word:"Devoid", meaning:"Devoid (مبرا)"},
+  {word:"Breathes", meaning:"Respire (سانس)"},
+  {word:"Soul", meaning:"Spirit (روح)"},
+  {word:"Native land", meaning:"Inhabitant ground (زمین)"},
+  {word:"Honest", meaning:"Truthful (ایماندار)"},
+  {word:"Bravery", meaning:"Courage (حوصلہ)"},
+  {word:"Unity", meaning:"Togetherness (یکجہتی)"}
+];
+
+let current=0, score=0, total=0, wrong=0, currentSet=[];
+const wordDiv=document.getElementById("word");
+const optionsDiv=document.getElementById("options");
+const resultDiv=document.getElementById("result");
+const feedbackDiv=document.getElementById("feedback");
+const scoreDiv=document.getElementById("score");
+const wrongDiv=document.getElementById("wrongCount");
+const restartBtn=document.getElementById("restart");
+
+function shuffleArray(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}}
+
+function startSet(setIndex){
+  document.getElementById("set-selection").style.display="none";
+  document.getElementById("game").style.display="block";
+  currentSet=vocab.slice(setIndex*10,(setIndex+1)*10);
+  score=0;wrong=0;current=0;total=currentSet.length;
+  scoreDiv.textContent=`Correct: 0 / ${total}`;
+  wrongDiv.textContent=`Wrong: 0`;
+  loadWord();
+}
+
+function loadWord(){
+  resultDiv.textContent="";
+  feedbackDiv.textContent="";
+  optionsDiv.innerHTML="";
+  if(current>=currentSet.length){
+    wordDiv.textContent="🎉 Set Complete!";
+    resultDiv.innerHTML=`Your Final Score: <b>${score}/${currentSet.length}</b>`;
+    restartBtn.style.display="inline-block";
+    return;
+  }
+  const w=currentSet[current];
+  wordDiv.textContent=w.word.toUpperCase();
+  let options=[w.meaning];
+  while(options.length<3){
+    const random=currentSet[Math.floor(Math.random()*currentSet.length)].meaning;
+    if(!options.includes(random)) options.push(random);
+  }
+  shuffleArray(options);
+  options.forEach(opt=>{
+    const btn=document.createElement("div");
+    btn.classList.add("option");
+    btn.textContent=opt;
+    btn.onclick=()=>checkAnswer(btn,opt===w.meaning);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn,correct){
+  const allOptions=document.querySelectorAll(".option");
+  const correctOpt=[...allOptions].find(o=>o.textContent===currentSet[current].meaning);
+  if(correct){
+    btn.classList.add("correct");
+    score++;
+    feedbackDiv.style.color="lime";
+    feedbackDiv.textContent="✅ Correct";
+  } else{
+    btn.classList.add("wrong");
+    wrong++;
+    wrongDiv.textContent=`Wrong: ${wrong}`;
+    if(correctOpt) correctOpt.classList.add("correct");
+    feedbackDiv.style.color="red";
+    feedbackDiv.textContent="❌ Wrong";
+  }
+  scoreDiv.textContent=`Correct: ${score} / ${total}`;
+  allOptions.forEach(o=>o.style.pointerEvents="none");
+  setTimeout(()=>{current++;loadWord();},2000);
+}
+
+function restartGame(){
+  document.getElementById("game").style.display="none";
+  document.getElementById("set-selection").style.display="flex";
+  score=0;wrong=0;current=0;
+  feedbackDiv.textContent="";
+  resultDiv.textContent="";
+  restartBtn.style.display="none";
+  scoreDiv.textContent=`Correct: 0 / 0`;
+  wrongDiv.textContent=`Wrong: 0`;
+}
+</script>
+</body>
+</html>
